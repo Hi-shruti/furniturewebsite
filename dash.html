@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Bike Rental</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    /* background-color: #f4f4f4; */
+    margin: 0;
+    padding: 20px;
+    background-color: #333;
+    color: #fff;
+}
+
+.dashboard-container {
+    width: 80%;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.metrics {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.metric {
+    background-color: #4CAF50;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    width: 22%;
+    margin-left: 12px;
+}
+
+.metric h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.metric p {
+    font-size: 24px;
+    margin: 10px 0 0;
+}
+
+.charts {
+    display: flex;
+    justify-content: space-around;
+}
+
+.chart {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 45%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <h1>RideAway  Dashboard</h1>
+        </header>
+
+        <section class="metrics">
+            <div class="metric">
+                <h2>Total Rentals</h2>
+                <p id="totalRentals">0</p>
+            </div>
+            <div class="metric">
+                <h2>Active Rentals</h2>
+                <p id="activeRentals">0</p>
+            </div>
+            <div class="metric">
+                <h2>Total Revenue</h2>
+                <p id="totalRevenue">$0</p>
+            </div>
+            <div class="metric">
+                <h2>Total Users</h2>
+                <p id="totalUsers">0</p>
+            </div>
+        </section>
+
+        <section class="charts">
+            <div class="chart">
+                <h2>Rental Trends</h2>
+                <canvas id="rentalChart"></canvas>
+            </div>
+            <div class="chart">
+                <h2>Revenue Trends</h2>
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Sample data (replace with real data from your backend)
+const dashboardData = {
+    totalRentals: 120,
+    activeRentals: 8,
+    totalRevenue: 9500,
+    totalUsers: 300,
+    rentalTrends: [5, 10, 15, 20, 25, 30, 35],
+    revenueTrends: [500, 1000, 1500, 2000, 2500, 3000, 3500]
+};
+
+// Function to display metrics
+function displayMetrics() {
+    document.getElementById('totalRentals').textContent = dashboardData.totalRentals;
+    document.getElementById('activeRentals').textContent = dashboardData.activeRentals;
+    document.getElementById('totalRevenue').textContent = `$${dashboardData.totalRevenue}`;
+    document.getElementById('totalUsers').textContent = dashboardData.totalUsers;
+}
+
+// Function to create charts
+function createCharts() {
+    const rentalCtx = document.getElementById('rentalChart').getContext('2d');
+    const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+
+    new Chart(rentalCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+            datasets: [{
+                label: 'Rentals',
+                data: dashboardData.rentalTrends,
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 1,
+                fill: true
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    new Chart(revenueCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+            datasets: [{
+                label: 'Revenue',
+                data: dashboardData.revenueTrends,
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+}
+
+// Initialize dashboard
+displayMetrics();
+createCharts();
+
+    </script>
+</body>
+</html>
